@@ -1,0 +1,21 @@
+services:
+  ollama:
+    image: 'ollama/ollama:latest'
+    ports:
+      - '11434:11434'
+    volumes:
+      - 'ollama_data:/root/.ollama'
+  postgres:
+    image: 'postgres:latest'
+    container_name: 'postgres-anime-chatbot'
+    environment:
+      - 'POSTGRES_DB=anime_chatbot_db'
+      - 'POSTGRES_PASSWORD=r00t-4dm1n'
+      - 'POSTGRES_USER=root-admin'
+    ports:
+      - '5432:5432'
+    volumes:
+      - 'postgres_data:/var/lib/postgressql/data'
+
+volumes:
+  postgres_data:
